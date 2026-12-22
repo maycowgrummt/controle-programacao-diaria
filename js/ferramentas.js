@@ -42,29 +42,36 @@ $("#btnLimpar").onclick = ()=>{
   if (S.perfil?.setor !== "admin") return;
   const cargas = [...S.doDia.values()];
   const korber = cargas.filter(c=>c.origem==="korber");
-  const manuais = cargas.filter(c=>c.origem!=="korber");
-  const pals = [...S.palDia.values()];
+  const planilha = cargas.filter(c=>c.origem==="planilha");
+  const manuais = cargas.filter(c=>c.origem!=="korber" && c.origem!=="planilha");
+  const palsPlan = [...S.palDia.values()].filter(p=>p.origem==="planilha");
+  const pals = [...S.palDia.values()].filter(p=>p.origem!=="planilha");
   const opc = (id, n, txt, marcado) => `<label class="chk" style="margin:6px 0"><input type="checkbox" id="${id}" ${marcado&&n?"checked":""} ${n?"":"disabled"}> ${txt} <b>(${n})</b></label><br>`;
   abrirModal(`${cabecalho("trash-2","Limpar dados de "+brData(S.data))}
   <div class="bd">
     <p style="margin-top:0">Apaga <b>definitivamente</b> os registros com data <b>${brData(S.data)}</b>, junto com o histórico de cada um. Cargas em atraso de outros dias <b>não</b> são afetadas.</p>
     ${opc("lmKorber", korber.length, "Cargas importadas do Korber", true)}
+    ${opc("lmPlan", planilha.length, "Cargas importadas da planilha (teste)", true)}
     ${opc("lmManual", manuais.length, "Cargas lançadas manualmente (extras, frigoríficos…)", false)}
+    ${opc("lmPalPlan", palsPlan.length, "Coletas paletizadas importadas da planilha (teste)", true)}
     ${opc("lmPal", pals.length, "Coletas paletizadas", false)}
     <div style="margin-top:14px"><label>Para confirmar, digite <b>EXCLUIR</b></label><input id="lmConf" autocomplete="off" placeholder="EXCLUIR"></div>
   </div>
   <div class="ft"><span id="lmInfo" style="margin-right:auto;color:var(--texto-3)"></span><button class="btn" data-close>Cancelar</button><button class="btn danger" id="lmGo" disabled>${icone("trash-2")}Excluir</button></div>`, true);
   const atualizar = ()=>{
-    const n = ($("#lmKorber").checked?korber.length:0) + ($("#lmManual").checked?manuais.length:0) + ($("#lmPal").checked?pals.length:0);
+    const n = ($("#lmKorber").checked?korber.length:0) + ($("#lmPlan").checked?planilha.length:0) + ($("#lmManual").checked?manuais.length:0)
+      + ($("#lmPalPlan").checked?palsPlan.length:0) + ($("#lmPal").checked?pals.length:0);
     $("#lmInfo").textContent = `${n} registro(s) selecionado(s)`;
     $("#lmGo").disabled = !n || $("#lmConf").value.trim().toUpperCase() !== "EXCLUIR";
   };
-  ["#lmKorber","#lmManual","#lmPal","#lmConf"].forEach(s=>$(s).addEventListener("input", atualizar));
+  ["#lmKorber","#lmPlan","#lmManual","#lmPalPlan","#lmPal","#lmConf"].forEach(s=>$(s).addEventListener("input", atualizar));
   atualizar();
   $("#lmGo").onclick = async ()=>{
     const alvos = [
       ...($("#lmKorber").checked ? korber.map(c=>["cargas",c.id]) : []),
+      ...($("#lmPlan").checked ? planilha.map(c=>["cargas",c.id]) : []),
       ...($("#lmManual").checked ? manuais.map(c=>["cargas",c.id]) : []),
+      ...($("#lmPalPlan").checked ? palsPlan.map(p=>["paletizadas",p.id]) : []),
       ...($("#lmPal").checked ? pals.map(p=>["paletizadas",p.id]) : []),
     ];
     const btn = $("#lmGo"); btn.disabled = true; btn.textContent = "Excluindo…";

@@ -227,9 +227,20 @@ const SECOES_MANUAL = [
       "<strong>Desativar:</strong> desmarque <em>Ativo</em>. A pessoa perde o acesso na hora; o histórico dela continua.",
       "<strong>Trocar a senha de alguém:</strong> pelo Console do Firebase → Authentication.",
     ])}
+    <h4>Importar planilha (testes)</h4>
+    <p>Botão <strong>${mIc("table")} Importar planilha</strong> na barra de ferramentas. Serve para testar o sistema com a planilha de programação diária que já é usada hoje (o Excel com uma aba por dia: 01, 02, 03…).</p>
+    ${mLista([
+      "Arraste o arquivo na janela. O sistema acha sozinho as abas de dia (abas ocultas e abas como Resumo ficam de fora) e mostra quantas cargas tem em cada uma.",
+      "Marque os dias que quer trazer (um só ou o mês inteiro) e confira a data de cada aba. Vem marcado o dia escolhido no topo.",
+      "Cada bloco da aba vira: <strong>Programadas</strong> e <strong>Cargas em atraso</strong> → carga programada; <strong>Cargas extras</strong> → carga extra; <strong>Frigoríficos</strong> → frigorífico; <strong>Cargas paletizadas</strong> → coleta paletizada (linhas seguidas com a mesma placa viram uma coleta com várias notas).",
+      "A data de cada carga sai do começo do comentário (\"19/12/26 CIA BEAL\" fica no dia 19). Sem data no comentário, vale a data da aba.",
+      "Vem tudo o que os setores preencheram na planilha: chegada, placa, status, início e término do carregamento, paletes, equipe, espaço, início e término do faturamento, responsável e romaneio. A etapa é calculada na hora, como se tivesse sido lançado no sistema. A coluna AGENDA vai para a observação do planejamento.",
+      "Não vêm: frete, % frete, tempo total (fórmulas da planilha), frete romaneio e APP.",
+      "Se a carga ou coleta já existir no sistema, só os campos com valor na planilha são atualizados; célula vazia não apaga nada. Importar de novo o mesmo arquivo não duplica.",
+    ])}
     <h4>Limpar dia (testes)</h4>
     <p>Botão vermelho <strong>${mIc("trash-2")} Limpar dia</strong> na barra de ferramentas. Apaga as cargas e/ou coletas da <strong>data escolhida no topo</strong>, junto com o histórico delas.
-    Escolha o que apagar (importadas do WMS, lançadas à mão, paletizadas) e digite <strong>EXCLUIR</strong> para confirmar.</p>
+    Escolha o que apagar (importadas do WMS, importadas da planilha, lançadas à mão, paletizadas) e digite <strong>EXCLUIR</strong> para confirmar. O que veio da planilha já vem marcado.</p>
     ${mAtencao("Não tem como desfazer. Use só para testes, nunca com dados reais do dia a dia.")}
     <h4>Regras de segurança</h4>
     <p>Quando o arquivo <strong>firestore.rules</strong> mudar numa atualização, cole o conteúdo no Console do Firebase → Firestore → Regras → Publicar. Passo a passo no <strong>CONFIGURACAO-FIREBASE.md</strong>.</p>`

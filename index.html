@@ -114,6 +114,7 @@
       <span class="spacer"></span>
       <button class="btn secondary" id="btnNova"><i data-lucide="plus"></i><span>Nova carga</span></button>
       <button class="btn primary" id="btnImport"><i data-lucide="file-up"></i>Importar do WMS</button>
+      <button class="btn hidden" id="btnImportPlan" title="Somente administrador: importar a planilha de programação diária (Excel) para testes"><i data-lucide="table"></i><span class="tx-opc">Importar planilha</span></button>
       <button class="btn" id="btnExport" title="Exportar Excel"><i data-lucide="file-spreadsheet"></i><span class="tx-opc">Exportar Excel</span></button>
       <button class="btn danger hidden" id="btnLimpar" title="Somente administrador: apagar os dados desta data"><i data-lucide="trash-2"></i><span class="tx-opc">Limpar dia</span></button>
     </div>
@@ -153,6 +154,7 @@ Object.assign(window, {
 <script defer src="js/ficha.js"></script>
 <script defer src="js/cadastro.js"></script>
 <script defer src="js/importacao.js"></script>
+<script defer src="js/importacao-planilha.js"></script>
 <script defer src="js/ferramentas.js"></script>
 <script defer src="js/usuarios.js"></script>
 <script defer src="js/manual.js"></script>

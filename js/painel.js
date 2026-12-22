@@ -9,6 +9,7 @@ function iniciarApp(){
   const av = $("#uAvatar"); av.textContent = iniciais(S.perfil.nome); av.style.background = COR_SETOR[S.perfil.setor] || "#0072bc";
   $("#btnUsers").classList.toggle("hidden", S.perfil.setor!=="admin");
   $("#btnLimpar").classList.toggle("hidden", S.perfil.setor!=="admin");
+  $("#btnImportPlan").classList.toggle("hidden", S.perfil.setor!=="admin");
   $("#fEtapa").innerHTML = `<option value="">Todas as etapas</option>` + ETAPAS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
   $("#dDate").value = S.data;
   if (S.perfil.setor !== "admin" && S.perfil.setor !== "consulta") $("#fMine").checked = true;
