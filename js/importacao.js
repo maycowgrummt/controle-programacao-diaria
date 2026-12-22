@@ -51,7 +51,7 @@ async function lerArquivo(file){
       IMP.map[m.k] = idx;
     }
     IMP.modoData = "comentario"; IMP.dataFixa = S.data; IMP.cif = {}; IMP.sel = null;
-    IMP.categoria = ["extra","frigorifico"].includes(S.aba) ? S.aba : "programada";
+    IMP.categoria = CAT_ABAS.includes(S.aba) ? S.aba : "programada";
     montarPreview();
   }catch(err){ toast("Não consegui ler o arquivo: "+err.message, true); }
 }

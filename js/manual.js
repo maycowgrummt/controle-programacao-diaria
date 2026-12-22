@@ -56,6 +56,7 @@ const SECOES_MANUAL = [
       [`${mIc("calendar-check")} Programadas`, "Cargas importadas do WMS."],
       [`${mIc("zap")} Cargas extras`, "Cargas lançadas à mão, fora da programação."],
       [`${mIc("snowflake")} Frigoríficos`, "Cargas de frigorífico."],
+      [`${mIc("map-pin")} Praças`, "Cargas de praça: entregas em Curitiba e Região Metropolitana."],
       [`${mIc("alarm-clock")} Em atraso`, "Cargas de dias anteriores ainda não concluídas."],
       [`${mIc("boxes")} Paletizadas`, "Coletas paletizadas (veja a seção própria)."],
     ])}
@@ -105,14 +106,14 @@ const SECOES_MANUAL = [
       "No Korber, exporte as cargas para Excel.",
       `No sistema, clique em <strong>${mIc("file-up")} Importar do WMS</strong> e arraste o arquivo (ou clique para escolher).`,
       "O sistema acha as colunas sozinho e mostra uma <strong>prévia</strong>: cada carga aparece como <strong>Nova</strong> ou <strong>Atualizar</strong> (se já existe).",
-      "Confira a <strong>data da programação</strong> (por padrão vem do começo do comentário, ex.: 17/11/26) e o <strong>Importar como</strong> (Programada, Extra ou Frigorífico).",
+      "Confira a <strong>data da programação</strong> (por padrão vem do começo do comentário, ex.: 17/11/26) e o <strong>Importar como</strong> (Programada, Extra, Frigorífico ou Praça).",
       "Ajuste o <strong>CIF/FOB</strong> de cada carga se precisar e desmarque as que não quiser importar.",
       `Clique em <strong>${mIc("download")} Importar</strong>.`,
     ])}
     ${mDica("Pode importar de novo o mesmo arquivo ao longo do dia: as cargas que já existem só têm os dados do WMS atualizados (peso, cubagem, pedidos, doca, nome…). O que os outros setores preencheram não é apagado.")}
     ${mDica("Se uma coluna não for reconhecida, abra <strong>Ajustar colunas do arquivo</strong> na prévia e escolha a coluna certa. O sistema lembra da escolha nas próximas vezes.")}
     <h4>Carga extra ou frigorífico (à mão)</h4>
-    <p>Clique em <strong>${mIc("plus")} Nova carga</strong> (na aba Extras ou Frigoríficos o botão já vem com o tipo certo), preencha e salve.</p>
+    <p>Clique em <strong>${mIc("plus")} Nova carga</strong> (na aba Extras, Frigoríficos ou Praças o botão já vem com o tipo certo; <strong>Praça</strong> é para entregas em Curitiba e Região Metropolitana), preencha e salve.</p>
     <h4>Mudar uma carga de dia</h4>
     <p>Na ficha, seção <strong>Planejamento</strong>, troque a <strong>Data da programação</strong> e salve. A carga vai para o outro dia.</p>
     <h4>Excluir uma carga</h4>

@@ -16,7 +16,7 @@ const histNovo = acao => ({em:serverTimestamp(), por:S.perfil.nome, uid:S.perfil
 // nova carga / coleta
 $("#btnNova").onclick = ()=> ehPal() ? novaColeta() : novaCarga();
 function novaCarga(){
-  const catPadrao = ["extra","frigorifico"].includes(S.aba) ? S.aba : "extra";
+  const catPadrao = CAT_ABAS.includes(S.aba) ? S.aba : "extra";
   abrirModal(`${cabecalho("package-plus","Nova carga")}
   <form id="nvForm"><div class="bd"><div class="row">
     <div><label>Tipo de carga *</label><select name="categoria">${CATEGORIAS.map(([k,l])=>`<option value="${k}" ${k===catPadrao?"selected":""}>${l}</option>`).join("")}</select></div>

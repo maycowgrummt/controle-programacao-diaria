@@ -24,7 +24,9 @@ const ETAPAS = [
 const ETAPA_LBL = Object.fromEntries(ETAPAS);
 const STATUS_OP = [["","—"],["aguardando_veiculo","Aguardando veículo"],["na_doca","Na doca"],["carregando","Carregando veículo"],["finalizado","Finalizado"]];
 const STATUS_LBL = Object.fromEntries(STATUS_OP);
-const CATEGORIAS = [["programada","Programada (WMS)"],["extra","Carga extra"],["frigorifico","Frigorífico"]];
+const CATEGORIAS = [["programada","Programada (WMS)"],["extra","Carga extra"],["frigorifico","Frigorífico"],["praca","Praça (Curitiba e RMC)"]];
+// abas que filtram por tipo de carga (o resto do sistema usa CATEGORIAS)
+const CAT_ABAS = ["extra","frigorifico","praca"];
 const CAT_LBL = Object.fromEntries(CATEGORIAS);
 const catOf = c => c.categoria || "programada";
 const SN = [["","—"],["sim","Sim"],["nao","Não"]];

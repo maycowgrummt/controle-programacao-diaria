@@ -47,6 +47,7 @@ const ABAS = [
   ["programada","Programadas","calendar-check","var(--s-plan)"],
   ["extra","Cargas extras","zap","#0284c7"],
   ["frigorifico","Frigoríficos","snowflake","#0891b2"],
+  ["praca","Praças","map-pin","#d97706"],
   ["atraso","Em atraso","alarm-clock","var(--perigo)"],
   ["paletizadas","Paletizadas","boxes","var(--s-op)"],
 ];
@@ -58,6 +59,7 @@ function renderTabs(){
     programada: t.filter(c=>catOf(c)==="programada").length,
     extra: t.filter(c=>catOf(c)==="extra").length,
     frigorifico: t.filter(c=>catOf(c)==="frigorifico").length,
+    praca: t.filter(c=>catOf(c)==="praca").length,
     atraso: atrasadas().length,
     paletizadas: todasPal().length,
   };
@@ -71,7 +73,7 @@ $("#tabs").addEventListener("click", e=>{
 });
 function ajustarToolbar(){
   const pal = ehPal();
-  $("#btnNova").querySelector("span").textContent = pal ? "Nova coleta paletizada" : S.aba==="extra" ? "Nova carga extra" : S.aba==="frigorifico" ? "Novo frigorífico" : "Nova carga";
+  $("#btnNova").querySelector("span").textContent = pal ? "Nova coleta paletizada" : S.aba==="extra" ? "Nova carga extra" : S.aba==="frigorifico" ? "Novo frigorífico" : S.aba==="praca" ? "Nova carga de praça" : "Nova carga";
   $("#btnNova").classList.toggle("hidden", pal ? !podeCriarPal() : !isPlan());
   $("#btnImport").classList.toggle("hidden", pal || !isPlan());
   $("#fPendWrap").classList.toggle("hidden", S.aba==="atraso");
@@ -120,7 +122,7 @@ function filtrar(rows, tipo, hayFn, pendFn){
 }
 function filtradas(){
   let base = S.aba==="atraso" ? atrasadas() : todasCargas();
-  if (["programada","extra","frigorifico"].includes(S.aba)) base = base.filter(c=>catOf(c)===S.aba);
+  if (["programada",...CAT_ABAS].includes(S.aba)) base = base.filter(c=>catOf(c)===S.aba);
   return ordenar(filtrar(base, "carga",
     c=>[c.carga,c.nome,c.doca,c.placa,c.romaneio,c.transportadora,c.transpColeta,c.equipe,c.motorista,c.cidade].join(" "), pendenteDe));
 }
@@ -212,7 +214,7 @@ function cell(c,col){
     case "etapa": { const e=etapaDe("carga",c); return `<span class="et et-${e}">${ETAPA_LBL[e]}</span>`; }
     case "carga": {
       const cat = catOf(c);
-      return `<b>${esc(v)}</b>${cat!=="programada"&&!["extra","frigorifico"].includes(S.aba)?`<span class="cat cat-${cat}">${cat==="extra"?"Extra":"Frigo"}</span>`:""}${c.data!==S.data?`<span class="tag">${brData(c.data).slice(0,5)}</span>`:""}`;
+      return `<b>${esc(v)}</b>${cat!=="programada"&&!CAT_ABAS.includes(S.aba)?`<span class="cat cat-${cat}">${{extra:"Extra",frigorifico:"Frigo",praca:"Praça"}[cat]||cat}</span>`:""}${c.data!==S.data?`<span class="tag">${brData(c.data).slice(0,5)}</span>`:""}`;
     }
     case "nome": return `<div class="nome" title="${esc(v)}">${esc(v)}</div>`;
     case "pedidos": return fmtI(v);
